@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drift Legends</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #351010 0%, #100808 55%, #050505 100%);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.menu {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  padding: 25px;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 68px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  margin: 0;
+  text-shadow: 4px 4px #650000;
+}
+
+h1 span {
+  color: #ed2525;
+}
+
+.subtitle {
+  color: #999;
+  letter-spacing: 6px;
+  font-size: 12px;
+  margin-top: 12px;
+  margin-bottom: 55px;
+}
+
+button {
+  display: block;
+  width: 270px;
+  max-width: 100%;
+  margin: 15px auto;
+  padding: 17px;
+  border: 2px solid #e32626;
+  background: #b81717;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #ed2525;
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #e3262670;
+}
+
+.modes {
+  display: none;
+}
+
+.modes button {
+  background: #171111;
+  border-color: #7d2020;
+}
+
+.modes button:hover {
+  background: #b81717;
+}
+
+.back {
+  background: transparent !important;
+  border: none;
+  color: #999;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+.footer {
+  position: fixed;
+  bottom: 20px;
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu">
+
+  <h1>DRIFT <span>LEGENDS</span></h1>
+
+  <div class="subtitle">MASTER THE CORNER</div>
+
+  <div id="mainMenu">
+    <button onclick="showModes()">START</button>
+  </div>
+
+  <div class="modes" id="modeMenu">
+    <button onclick="startGame('v1.straight.html')">STRAIGHT</button>
+    <button onclick="startGame('v2.curves.html')">CURVES</button>
+    <button onclick="startGame('v3.hills.html')">HILLS</button>
+    <button onclick="startGame('v4.final.html')">TRAFFIC</button>
+    <button class="back" onclick="showMain()">BACK</button>
+  </div>
+
+</div>
+
+<div class="footer">DRIFT LEGENDS • 2026</div>
+
+<script>
+function showModes() {
+  document.getElementById("mainMenu").style.display = "none";
+  document.getElementById("modeMenu").style.display = "block";
+}
+
+function showMain() {
+  document.getElementById("modeMenu").style.display = "none";
+  document.getElementById("mainMenu").style.display = "block";
+}
+
+function startGame(file) {
+  window.location.href = new URL(file, window.location.href).href;
+}
+</script>
+
+</body>
+</html>
